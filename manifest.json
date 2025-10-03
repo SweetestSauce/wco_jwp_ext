@@ -1,0 +1,33 @@
+{
+    "name": "WCO JWPlayer addon",
+    "description": "Adds skip timestamps, plus some other useful functions",
+    "version": "1.0",
+    "manifest_version": 3,
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": "assets/img/hello_extensions.png"
+    },
+    "permissions": [
+      "scripting",
+      "storage"
+    ],
+    "content_scripts": [
+      {
+        "matches": ["https://*.wcopremium.tv/*"],
+        "js": ["script.js"],
+        "css": ["assets/css/main.css"]
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["inj.js", "assets/*"],
+        "matches": ["https://*.wcopremium.tv/*"]
+      }
+    ],
+    "externally_connectable": {
+      "matches": ["https://*.wcopremium.tv/*"]
+    },
+    "background": {
+      "service_worker": "background.js"
+    }
+}
